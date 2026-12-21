@@ -22,7 +22,11 @@ public class NeoforgeEntrypoint {
 		ModItems.register(modEventBus);
 		ModBlocks.register(modEventBus);
 
-		modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+		//? if <26.3 {
+		/*modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+		*///? else {
+		modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
+		//? }
 
 		MaxwellMod.onInitialize();
 	}

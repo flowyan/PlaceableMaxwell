@@ -111,12 +111,12 @@ public class MaxwellBlock extends FallingBlock {
 		//return ItemInteractionResult.SUCCESS;
 	}
 
-	//? if >1.20.1 {
-	@Override
+	//? if >1.20.1 <26.3 {
+	/*@Override
 	protected @NotNull MapCodec<MaxwellBlock> codec() {
 		return MapCodec.unit(this);
 	}
-	//?}
+	*///?}
 
 	@Override
 	public int getDustColor(BlockState state, BlockGetter level, BlockPos pos) {
