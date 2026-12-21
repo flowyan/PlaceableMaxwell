@@ -1,19 +1,41 @@
-mod.id = "placeablemaxwell"
-mod.name = "Maxwell the placeable cat"
-mod.group = "dev.flwn"
-mod.version = "2.1.2"
-mod.channel_tag = ""
-mod.description = "Adds Maxwell the placeable cat."
-mod.authors = ["Flowyan"]
-mod.contributors = ["bean(alwayshasbean)", "Chutoy"]
-mod.inception_year = "2022"
-mod.license.name = "CC BY 4.0"
-mod.license.url = "https://opensource.org/licenses/MIT"
-mod.license.dist = "repo"
-mod.sources_url = "https://github.com/flowyan/PlaceableMaxwell"
-mod.homepage_url = "https://github.com/flowyan/PlaceableMaxwell"
-mod.issues_url = "https://github.com/flowyan/PlaceableMaxwell/issues"
-#mod.discord_url = "https://discord.gg/aunYJB4wz9"
+[mod]
+id = "placeablemaxwell"
+name = "Maxwell the placeable cat"
+group = "dev.flwn"
+version = "2.1.2"
+channel_tag = ""
+description = "Adds Maxwell the placeable cat."
+authors = ["Flowyan"]
+contributors = ["bean(alwayshasbean)", "Chutoy"]
+inception_year = "2022"
+license.name = "CC BY 4.0"
+license.url = "https://opensource.org/licenses/MIT"
+license.dist = "repo"
+environment = "client_and_server"
+sources_url = "https://github.com/flowyan/PlaceableMaxwell"
+homepage_url = "https://github.com/flowyan/PlaceableMaxwell"
+issues_url = "https://github.com/flowyan/PlaceableMaxwell/issues"
+#discord_url = "https://discord.gg/aunYJB4wz9"
+dev_jvm_args = [
+	"-XX:+IgnoreUnrecognizedVMOptions",
+	"-XX:+UseZGC",
+	"-XX:+HeapDumpOnOutOfMemoryError",
+	"-XX:HeapDumpPath=heapdump.hprof",
+	"-XX:+ShowCodeDetailsInExceptionMessages",
+	"-XX:+UseCompactObjectHeaders",
+	"-XX:+AlwaysPreTouch",
+	"-XX:+UseStringDeduplication",
+	"-Dfile.encoding=UTF-8"
+]
+dev_jvm_args_mixin_debug = [
+	"-Dmixin.env.remapRefMap=true",
+	"-Dmixin.debug.verbose=true",
+	"-Dmixin.debug.verify=true",
+	"-Dmixin.debug.countInjections=true",
+	"-Dmixin.debug=true",
+	"-Dmixin.debug.export=true"
+]
+
 [[mod.pom.developers]]
 id = "flowyan"
 name = "Flowyan"
@@ -77,3 +99,7 @@ publish.additionalVersions = ["26.1", "26.1.1"]
 [neoforge."26.2"]
 deps.minecraft = "26.2"
 deps.neoforge = "26.2.0.6-beta"
+
+[neoforge."26.3"]
+deps.minecraft = "26.3"
+deps.neoforge = "26.3.0.119"

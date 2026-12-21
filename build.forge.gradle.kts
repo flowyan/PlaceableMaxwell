@@ -4,9 +4,6 @@ plugins {
 }
 
 stonecutter {
-	val (version, loader) = current.project.split('-', limit = 2)
-	properties.tags(version, loader)
-
 	replacements.string(current.parsed >= "1.21.11") {
 		replace("ResourceLocation", "Identifier")
 		replace("location()", "identifier()")
@@ -20,7 +17,7 @@ platform {
 			forgeLikeVersionRange = prop("deps.minecraft")
 		}
 		required("forge") {
-			forgeLikeVersionRange.set("[1,)")
+			forgeLikeVersionRange.set("[${prop("deps.forge")},)")
 		}
 	}
 }
@@ -34,17 +31,21 @@ legacyForge {
 		rootProject.file("src/main/resources/aw/${sc.current.version}.cfg")
 	)
 
+	val devJvmArgs = propsList("mod", "dev_jvm_args") +
+		propsList("mod", "dev_jvm_args_mixin_debug")
 	runs {
 		register("client") {
 			client()
 			gameDirectory = file("run/")
 			ideName = "Forge Client (${sc.current.version})"
-			programArgument("--username=Dev")
+			programArgument("--username=Flowyan")
+			jvmArguments.addAll(devJvmArgs)
 		}
 		register("server") {
 			server()
 			gameDirectory = file("run/")
 			ideName = "Forge Server (${sc.current.version})"
+			jvmArguments.addAll(devJvmArgs)
 		}
 	}
 
@@ -59,25 +60,6 @@ legacyForge {
 mixin {
 	add(sourceSets.main.get(), "${prop("mod.id")}.mixins.refmap.json")
 	config("${prop("mod.id")}.mixins.json")
-}
-
-val ensureMixinMappings = tasks.register("ensureMixinMappings") {
-	val mappings = layout.buildDirectory.file("mixin/${prop("mod.id")}.mixins.refmap.json.mappings.tsrg")
-
-	outputs.file(mappings)
-	mustRunAfter(tasks.named("jar"))
-
-	doLast {
-		val mappingsFile = mappings.get().asFile
-		if (!mappingsFile.exists()) {
-			mappingsFile.parentFile.mkdirs()
-			mappingsFile.writeText("")
-		}
-	}
-}
-
-tasks.named("reobfJar") {
-	dependsOn(ensureMixinMappings)
 }
 
 repositories {
@@ -95,7 +77,7 @@ dependencies {
 sourceSets {
 	main {
 		resources.srcDir(
-			"${rootDir}/versions/datagen/${sc.current.version.split("-")[0]}/src/main/generated"
+			"${rootDir}/versions/datagen/${sc.current.version}/src/main/generated"
 		)
 	}
 }
